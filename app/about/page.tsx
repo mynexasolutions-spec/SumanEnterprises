@@ -1,0 +1,17 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Reveal } from '@/components/motion';
+import { SectionHeading } from '@/components/section-heading';
+import { Icon } from '@/components/icons';
+import { PageBanner } from '@/components/page-banner';
+
+export const metadata: Metadata = { title: 'About Us' };
+
+export default function AboutPage() {
+  return <>
+    <PageBanner variant="center" eyebrow="About Suman Enterprises" title="The people behind a better kitchen setup." description="We help households and businesses across Mumbai and Thane find, install and maintain the cooking appliances they rely on." actions={[{ label: 'Talk to our team', href: '/contact', icon: 'message', outline: true }]} />
+    <section className="section-space"><div className="container-wide grid items-center gap-10 lg:grid-cols-2"><Reveal><div className="relative min-h-[440px] overflow-hidden rounded-[24px] bg-slate-100"><Image src="/images/Stainless Steel Four-Burner Gas Cooktop.png" alt="Stainless steel four-burner gas cooktop" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-8 transition-transform duration-700 hover:scale-105" /></div></Reveal><Reveal delay={.1}><div><SectionHeading align="left" eyebrow="A grounded way of working" title="Good kitchen support should feel straightforward." description="Suman Enterprises is focused on the everyday realities of kitchen appliances: a new installation that needs to be right, a burner that needs attention, or a part that needs replacing. We bring product knowledge and hands-on service together so you have one clear place to start." /><div className="mt-8 grid gap-4 sm:grid-cols-2"><div className="rounded-[18px] bg-orange/10 p-5"><Icon name="shield" size={27} /><h3 className="mt-4 font-extrabold text-navy">Genuine care</h3><p className="mt-2 text-sm leading-6 text-muted">We focus on safe, considered work for the appliance in front of us.</p></div><div className="rounded-[18px] bg-navy p-5 text-white"><Icon name="tools" size={27} /><h3 className="mt-4 font-extrabold">Practical expertise</h3><p className="mt-2 text-sm leading-6 text-white/60">Advice shaped around your kitchen, not a generic sales pitch.</p></div></div></div></Reveal></div></section>
+    <section className="section-space bg-white"><div className="container-wide"><Reveal><SectionHeading eyebrow="Why choose us" title="The details matter." description="A few principles guide every product conversation and service booking." /></Reveal><div className="mt-10 grid gap-5 md:grid-cols-3">{[['Listen first','We begin with the appliance, space and problem you actually have.'],['Keep it clear','You should know what the next step is before work begins.'],['Stay connected','Our support continues after an installation or repair is complete.']].map(([title,desc], index) => <Reveal key={title} delay={index*.06}><div className="rounded-[18px] border border-slate-200 p-6"><div className="eyebrow">0{index+1}</div><h3 className="display mt-6 text-2xl font-bold text-navy">{title}</h3><p className="mt-3 leading-7 text-muted">{desc}</p></div></Reveal>)}</div><div className="mt-10 text-center"><Link href="/contact" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-orange px-6 text-sm font-extrabold text-white"><Icon name="message" size={17} /> Talk to our team</Link></div></div></section>
+  </>;
+}
