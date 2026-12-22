@@ -2,21 +2,7 @@
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, A11y } from 'swiper/modules';
-import { products, testimonials } from '@/lib/site-data';
-import { ProductCard } from './product-card';
-
-export function ProductCarousel() {
-  return <Swiper
-    modules={[Autoplay, A11y]}
-    autoplay={{ delay: 4200, disableOnInteraction: false, pauseOnMouseEnter: true }}
-    spaceBetween={18}
-    slidesPerView={1.15}
-    breakpoints={{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 4 } }}
-    className="!overflow-visible"
-  >
-    {products.map((product) => <SwiperSlide key={product.title}><ProductCard {...product} /></SwiperSlide>)}
-  </Swiper>;
-}
+import { testimonials } from '@/lib/site-data';
 
 export function TestimonialCarousel() {
   return <Swiper

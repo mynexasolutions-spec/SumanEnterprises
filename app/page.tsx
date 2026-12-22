@@ -1,36 +1,78 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Reveal } from '@/components/motion';
+import { BookingForm } from '@/components/booking-form';
 import { Icon } from '@/components/icons';
-import { SectionHeading } from '@/components/section-heading';
-import { ServiceCard } from '@/components/service-card';
-import { ProductCarousel, TestimonialCarousel } from '@/components/carousels';
-import { business, services } from '@/lib/site-data';
+import { Reveal } from '@/components/motion';
+import { business, frequentlyAskedQuestions, services, serviceSteps, testimonials } from '@/lib/site-data';
+
+const advantages = [
+  { icon: 'tools', title: 'Experienced Technicians', description: 'Hands-on experience with gas stoves, hobs and cooking ranges.' },
+  { icon: 'pin', title: 'Doorstep Service', description: 'Convenient appliance care at your home across Mumbai and Thane.' },
+  { icon: 'calendar', title: 'Same-Day Service', description: 'Prompt appointments when available in your area.' },
+  { icon: 'shield', title: 'Careful Work', description: 'Practical diagnosis, careful servicing and clear communication.' },
+] as const;
 
 export default function HomePage() {
   return <>
-    <section className="relative isolate min-h-[620px] overflow-hidden bg-navy-deep text-white sm:min-h-[660px]">
-      <Image src="/images/Modern Kitchen Cooktop with Blue Flames.png" alt="Modern kitchen cooktop with blue flames" fill priority sizes="100vw" data-parallax="-5" className="-z-20 object-cover object-center" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(7,23,47,.98)_0%,rgba(7,23,47,.88)_37%,rgba(7,23,47,.28)_67%,rgba(7,23,47,.08)_100%)]" />
-      <div className="container-wide grid min-h-[620px] items-center py-14 sm:min-h-[660px] lg:py-16">
-        <div data-hero-content className="relative z-10 max-w-xl">
-          <div className="eyebrow relative -top-7 mb-5 whitespace-nowrap text-[0.68rem] tracking-[0.1em] sm:top-0 sm:text-xs sm:tracking-[0.14em]">Sales <span className="px-1.5 text-white/35 sm:px-2">|</span> service <span className="px-1.5 text-white/35 sm:px-2">|</span> repair <span className="px-1.5 text-white/35 sm:px-2">|</span> spare parts</div>
-          <h1 className="display text-balance text-5xl font-bold leading-[.98] sm:text-6xl lg:text-[68px]">Kitchen solutions that keep you cooking.</h1>
-          <p className="mt-6 max-w-lg text-lg leading-8 text-white/72">Gas stoves, hobs and cooking ranges — supplied, installed and cared for across Mumbai and Thane.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/products" className="flex min-h-12 items-center gap-2 rounded-full bg-orange px-6 text-sm font-extrabold text-white shadow-lg shadow-orange/25 transition-transform hover:-translate-y-0.5"><Icon name="sparkles" size={17} /> Explore products</Link>
-            <Link href="/contact" className="flex min-h-12 items-center gap-2 rounded-full border border-white/35 px-6 text-sm font-extrabold text-white transition-colors hover:border-orange hover:text-orange"><Icon name="calendar" size={17} /> Book a service</Link>
+    <section className="hero">
+      <div className="reference-container hero-grid">
+        <Reveal className="hero-copy">
+          <h1>Expert <span className="blue-text">Gas Stove, Hob</span> &amp; <span className="teal-text">Cooking Range</span> Repairs in Mumbai &amp; Thane</h1>
+          <p>Professional repair, deep cleaning, and installation for gas stoves, hobs, and cooking ranges. Experienced technicians bring reliable service right to your doorstep.</p>
+          <div className="hero-actions">
+            <a className="button button-blue" href={`tel:${business.phone}`}><Icon name="phone" size={16} /> Call Now: {business.phoneDisplay}</a>
+            <a className="button button-outline" href={business.whatsapp} target="_blank" rel="noreferrer"><Icon name="message" size={17} /> WhatsApp Us</a>
           </div>
-          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-white/65"><span className="flex items-center gap-2"><Icon name="pin" size={18} /> Mumbai & Thane</span><span className="flex items-center gap-2"><Icon name="shield" size={18} /> Genuine parts</span></div>
-        </div>
+          <div className="hero-badges">
+            <span className="hero-badge badge-warm"><Icon name="pin" size={15} /> Doorstep Service</span>
+            <span className="hero-badge badge-teal"><Icon name="calendar" size={15} /> 24/7 Availability</span>
+            <span className="hero-badge badge-blue"><Icon name="sparkles" size={15} /> Same-Day Service*</span>
+          </div>
+        </Reveal>
+        <Reveal className="hero-photo" delay={0.1}><Image src="/images/Suman Enterprises Hob Installation Service.png" alt="Technician servicing a gas hob" fill priority sizes="(max-width: 767px) 100vw, 50vw" className="h-full w-full object-cover" /></Reveal>
       </div>
     </section>
-    <section className="relative z-10 -mt-7"><div className="container-wide grid overflow-hidden rounded-[18px] border border-slate-200 bg-white shadow-soft sm:grid-cols-2 lg:grid-cols-4">{[['tools','Quick service','in Mumbai & Thane'],['shield','Licensed & trusted','technicians'],['settings','Genuine','spare parts'],['phone','Reliable','after-sales support']].map(([icon,title,sub]) => <div key={title} className="flex items-center gap-4 border-b border-slate-100 bg-white px-5 py-5 last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0"><div className="text-orange"><Icon name={icon as 'tools' | 'shield' | 'settings' | 'phone'} size={25} /></div><div><p className="text-sm font-extrabold text-navy">{title}</p><p className="text-xs font-semibold text-muted">{sub}</p></div></div>)}</div></section>
-    <section className="section-space"><div className="container-wide"><Reveal><SectionHeading eyebrow="Made for your kitchen" title="Our product range" description="Premium cooking solutions for homes and businesses." /></Reveal><div className="mt-10"><ProductCarousel /></div><div className="mt-8 text-center"><Link href="/products" className="inline-flex items-center gap-2 text-sm font-extrabold text-orange"><Icon name="sparkles" size={16} /> View all products</Link></div></div></section>
-    <section className="section-space bg-white"><div className="container-wide grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr]"><Reveal><div><SectionHeading align="left" eyebrow="Care beyond the sale" title="Support for every stage of your kitchen." description="From first installation to ongoing care, our service is designed to be clear, careful and convenient." /><div className="mt-8 grid gap-3 sm:grid-cols-2">{services.map((service) => <ServiceCard key={service.title} service={service} />)}</div></div></Reveal><Reveal delay={.1}><div className="relative min-h-[510px] overflow-hidden rounded-[24px] bg-slate-100"><Image src="/images/Stainless Steel Commercial Range Oven.png" alt="Stainless steel cooking range with oven" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-6 transition-transform duration-700 hover:scale-105 sm:p-10" /><div className="absolute inset-x-5 bottom-5 rounded-xl bg-navy p-5 text-white shadow-xl"><p className="eyebrow">A more dependable kitchen</p><p className="mt-2 text-lg font-bold">Installation, maintenance and repair — handled with care.</p></div></div></Reveal></div></section>
-    <section className="section-space"><div className="container-wide grid items-center gap-10 lg:grid-cols-[1fr_1fr]"><Reveal><div className="relative min-h-[430px] overflow-hidden rounded-[24px] bg-slate-100"><Image src="/images/Glossy Three-Burner Gas Cooktop.png" alt="Glossy three-burner gas cooktop" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-6 transition-transform duration-700 hover:scale-105 sm:p-10" /></div></Reveal><Reveal delay={.08}><div><SectionHeading align="left" eyebrow="About us" title="A practical partner for better kitchens." description="Suman Enterprises brings together quality products and hands-on appliance support for customers in Mumbai and Thane. Whether you are setting up a new kitchen or fixing an everyday problem, we keep the process straightforward." /><Link href="/about" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-navy px-6 text-sm font-extrabold text-white transition-transform hover:-translate-y-0.5"><Icon name="badge" size={17} /> Meet Suman Enterprises</Link><div className="mt-8 grid grid-cols-2 gap-4 border-t border-slate-200 pt-6"><div><div className="display text-3xl font-bold text-orange">Mumbai</div><p className="mt-1 text-sm text-muted">service coverage</p></div><div><div className="display text-3xl font-bold text-orange">Thane</div><p className="mt-1 text-sm text-muted">service coverage</p></div></div></div></Reveal></div></section>
-    <section className="section-space bg-navy text-white"><div className="container-wide"><Reveal><SectionHeading align="center" eyebrow="The Suman difference" title="A service experience built around trust." description="Good work is careful, responsive and easy to understand." /></Reveal><div className="mt-10 grid gap-5 md:grid-cols-4">{[['Quality products','Selected for dependable everyday use.'],['Quick response','A clear path from enquiry to appointment.'],['Skilled team','Hands-on care for installation and repair.'],['Customer-first','Straight answers and thoughtful after-sales support.']].map(([title,desc], i) => <Reveal key={title} delay={i*.06}><div className="border-t border-white/20 pt-5"><div className="eyebrow">{String(i + 1).padStart(2, '0')}</div><h3 className="display mt-4 text-2xl font-bold">{title}</h3><p className="mt-3 text-sm leading-6 text-white/60">{desc}</p></div></Reveal>)}</div></div></section>
-    <section className="section-space"><div className="container-wide"><Reveal><SectionHeading eyebrow="Customer notes" title="What our customers say" /></Reveal><div className="mt-10"><TestimonialCarousel /></div></div></section>
-    <section className="relative overflow-hidden bg-orange"><div className="container-wide relative flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center"><div><p className="eyebrow text-white/75">Ready when your kitchen needs us</p><h2 className="display mt-2 max-w-xl text-4xl font-bold leading-tight text-white">Need a new gas stove or service?</h2><p className="mt-2 text-white/80">Get in touch with Suman Enterprises today.</p></div><div className="flex flex-wrap gap-3"><a href={business.whatsapp} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-extrabold text-orange transition-transform hover:-translate-y-0.5"><Icon name="whatsapp" size={18} /> Enquire now</a><a href={`tel:${business.phone}`} className="flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-6 text-sm font-extrabold text-white transition-colors hover:bg-white hover:text-orange"><Icon name="phone" size={17} /> Call us</a></div></div></section>
+
+    <section className="service-summary" aria-label="Service highlights">
+      <div className="reference-container summary-grid">
+        <div><strong>24/7</strong><span>Service Availability</span></div>
+        <div><strong>Doorstep</strong><span>Service at Home</span></div>
+        <div><strong>Expert</strong><span>Technicians</span></div>
+        <div><strong>Same-Day*</strong><span>Service Available</span></div>
+      </div>
+    </section>
+    <div className="benefit-strip"><div className="reference-container benefit-strip-inner">{['Experienced technicians', 'Repair, cleaning & installation', 'Doorstep visits', 'Mumbai & Thane'].map((item) => <span key={item}><Icon name="check" size={14} /> {item}</span>)}</div></div>
+
+    <section className="services-section" id="services"><div className="reference-container">
+      <Reveal className="section-heading"><div className="section-label">What We Fix</div><h2>Our Professional Services</h2><p>Expert care for the cooking appliances you use every day.</p></Reveal>
+      <div className="service-filter">Gas Stove, Hob &amp; Cooking Range</div>
+      <div className="service-grid">{services.map((service, index) => <Reveal key={service.title} className="reveal-card" delay={(index % 3) * 0.07}><article className="reference-service-card">
+        <div className="service-image"><Image src={service.image} alt={service.title} fill sizes="(max-width: 767px) 50vw, 33vw" className="h-full w-full object-cover" /></div>
+        <div className="service-body"><h3>{service.title}</h3><p>{service.description}</p><div className="service-actions"><Link href="/services">Learn More</Link><Link href="/contact">Book Now</Link></div></div>
+      </article></Reveal>)}</div>
+    </div></section>
+
+    <section className="why-section" id="why"><div className="reference-container why-grid">
+      <Reveal className="why-photo"><Image src="/images/Professional Gas Safety Inspection Poster.png" alt="Technician inspecting a gas appliance" fill sizes="(max-width: 767px) 100vw, 45vw" className="h-full w-full object-cover" /></Reveal>
+      <Reveal delay={0.08}><div className="section-label">Why Choose Us</div><h2>Your Kitchen Deserves the Best</h2><p className="section-intro">We bring experienced service and convenient doorstep support to every job.</p>
+        <div className="advantages-grid">{advantages.map((item, index) => <Reveal key={item.title} className="reveal-card" delay={index * 0.06}><article className="advantage"><span className="advantage-icon"><Icon name={item.icon} size={20} /></span><h3>{item.title}</h3><p>{item.description}</p></article></Reveal>)}</div>
+      </Reveal>
+    </div></section>
+
+    <section className="booking-strip"><div className="reference-container booking-strip-inner"><div><strong>Doorstep service across Mumbai &amp; Thane</strong><span>Call us or book on WhatsApp for a convenient visit.</span></div><a href={business.whatsapp} target="_blank" rel="noreferrer">Book Now</a></div></section>
+
+    <section className="process-section" id="process"><div className="reference-container"><Reveal className="section-heading"><div className="section-label">How It Works</div><h2>3 Easy Steps to Get Serviced</h2><p>From booking to service — we make it straightforward.</p></Reveal>
+      <div className="process-grid">{serviceSteps.map((step, index) => <Reveal key={step.title} delay={index * 0.07}><article className="process-step"><div className="process-image"><Image src={step.image} alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="h-full w-full object-cover" /></div><span className="step-number">{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></article></Reveal>)}</div>
+    </div></section>
+
+    <section className="reviews-section" id="reviews"><div className="reference-container"><Reveal className="section-heading"><div className="section-label">Customer Reviews</div><h2>What Our Customers Say</h2><p>Service for homes and kitchens across Mumbai and Thane.</p></Reveal>
+      <div className="reviews-grid">{testimonials.map((review, index) => <Reveal key={review.name} className="reveal-card" delay={index * 0.07}><figure className="review-card"><div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{review.quote}”</blockquote><figcaption><span className="review-avatar">{review.name.charAt(0)}</span><strong>{review.name}</strong></figcaption></figure></Reveal>)}</div>
+    </div></section>
+
+    <section className="faq-section" id="faq"><div className="reference-container faq-grid"><div className="faq-photo"><Image src="/images/Modern Kitchen Cooktop with Blue Flames.png" alt="Gas cooktop in a kitchen" fill sizes="(max-width: 767px) 100vw, 45vw" className="h-full w-full object-cover" /></div><div><div className="section-label">FAQ</div><h2>Frequently Asked Questions</h2><p className="section-intro">Everything you need to know about our services.</p><div className="faq-list">{frequentlyAskedQuestions.slice(0, 4).map((item) => <details key={item.question}><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div></div></div></section>
+
+    <section className="cta-section"><div className="reference-container cta-inner"><div><h2>Ready for a Kitchen Fix?</h2><p>Call Suman Enterprises — available across Mumbai &amp; Thane.</p></div><a href={`tel:${business.phone}`}><Icon name="phone" size={16} /> Call {business.phoneDisplay}</a></div></section>
+
+    <section className="contact-section" id="contact"><div className="reference-container"><div className="section-label">Contact Us</div><h2>Book a Service</h2><div className="contact-grid"><div className="contact-info"><div className="contact-image"><Image src="/images/Suman Enterprises Hob Installation Service.png" alt="Gas appliance technician at work" fill sizes="(max-width: 767px) 100vw, 45vw" className="h-full w-full object-cover" /></div><h3>Suman Enterprises</h3><div className="contact-line"><Icon name="phone" size={20} /><span><strong>Phone / WhatsApp</strong><a href={`tel:${business.phone}`}>{business.phoneDisplay}</a></span></div><div className="contact-line"><Icon name="pin" size={20} /><span><strong>Address</strong>{business.address}</span></div><div className="contact-line"><Icon name="mail" size={20} /><span><strong>Email</strong><a href={`mailto:${business.email}`}>{business.email}</a></span></div><div className="contact-line"><Icon name="calendar" size={20} /><span><strong>Service Availability</strong>24/7 across Mumbai &amp; Thane</span></div></div><div className="contact-form"><h3>Send a Service Request</h3><BookingForm compact /></div></div><p className="availability-note">*Same-day service is subject to availability.</p></div></section>
   </>;
 }

@@ -5,14 +5,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: '#0b2145',
-        'navy-deep': '#07172f',
-        navySoft: '#163765',
-        orange: '#ff6b00',
-        orangeLight: '#ff9b26',
-        paper: '#f7f9fc',
-        ink: '#0c1935',
-        muted: '#63708a',
+        navy: '#141414',
+        'navy-deep': '#151515',
+        navySoft: '#1c48c5',
+        orange: '#1d4bc9',
+        orangeLight: '#0e9d8e',
+        paper: '#f7f5f1',
+        ink: '#141414',
+        muted: '#56616d',
+      },
+      fontSize: {
+        xs: ['0.875rem', { lineHeight: '1.5' }],
+        sm: ['0.9375rem', { lineHeight: '1.6' }],
       },
       fontFamily: { sans: ['var(--font-manrope)', 'Arial', 'sans-serif'] },
       boxShadow: { soft: '0 22px 60px rgba(11, 33, 69, 0.10)' },

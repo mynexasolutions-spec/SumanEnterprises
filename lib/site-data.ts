@@ -7,19 +7,44 @@ export const business = {
   areas: 'Mumbai & Thane',
 };
 
-export const products = [
-  { title: 'Gas Stoves', subtitle: '2, 3 & 4 burner', image: '/images/Stainless Steel Four-Burner Gas Cooktop.png', accent: 'Everyday essentials with dependable flame control.' },
-  { title: 'Gas Hobs', subtitle: 'Built-in cooking', image: '/images/Sleek Four-Burner Gas Cooktop.png', accent: 'Clean, integrated surfaces for modern kitchens.' },
-  { title: 'Cooking Ranges', subtitle: 'With oven', image: '/images/Stainless Steel Commercial Range Oven.png', accent: 'Full-size cooking for ambitious home kitchens.' },
-  { title: 'Spare Parts', subtitle: '& accessories', image: '/images/Professional Gas Stove Spare Parts Service Ad.png', accent: 'The right replacement for a safer, better fit.' },
-];
-
 export const services = [
-  { title: 'Installation & setup', description: 'Get your stove, hob or cooking range installed with care and tested before use.', icon: 'tools' },
-  { title: 'Service & maintenance', description: 'Keep your kitchen appliances performing cleanly with attentive scheduled care.', icon: 'settings' },
-  { title: 'Repair & troubleshooting', description: 'A practical diagnosis for ignition, flame, burner, gas line and performance issues.', icon: 'flame' },
-  { title: 'Spare parts replacement', description: 'Replace worn components with compatible parts selected for your appliance.', icon: 'shield' },
-];
+  {
+    title: 'Gas Stove Repair',
+    description: 'Fast diagnosis for burner, ignition, flame, gas line, and everyday performance issues.',
+    icon: 'flame',
+    image: '/images/Gas Stove Repair & Service.png',
+  },
+  {
+    title: 'Gas Hob Repair',
+    description: 'Diagnosis and repair for ignition, flame, and burner issues on built-in hobs.',
+    icon: 'settings',
+    image: '/images/Hob Top Repair & Service Promo.png',
+  },
+  {
+    title: 'Cooking Range Service',
+    description: 'Reliable service and installation support for cooking ranges, burners, ovens, and controls.',
+    icon: 'tools',
+    image: '/images/Cooking Range Repair & Service.png',
+  },
+  {
+    title: 'Deep Cleaning',
+    description: 'Thorough cleaning for gas stoves and hobs to help restore their performance.',
+    icon: 'shield',
+    image: '/images/Burner Cleaning & Service Advertisement.png',
+  },
+  {
+    title: 'Appliance Installation',
+    description: 'Careful installation and setup of gas stoves, hobs, and cooking ranges.',
+    icon: 'tools',
+    image: '/images/Suman Enterprises Hob Installation Service.png',
+  },
+  {
+    title: 'Service & Maintenance',
+    description: 'Ongoing care, safety checks, and maintenance for your cooking appliances.',
+    icon: 'settings',
+    image: '/images/Professional Gas Safety Inspection Poster.png',
+  },
+] as const;
 
 export const testimonials = [
   { name: 'Rohit Sharma', quote: 'Excellent service! My hob was repaired quickly at a reasonable cost.' },
@@ -27,10 +52,25 @@ export const testimonials = [
   { name: 'Amit Desai', quote: 'Reliable and prompt service. Highly recommend Suman Enterprises.' },
 ];
 
+export const serviceSteps = [
+  { image: '/images/Modern Kitchen Cooktop with Blue Flames.png', title: 'Book Your Service', text: 'Call, WhatsApp, or fill out the form. Share your appliance issue and preferred time.' },
+  { image: '/images/Suman Enterprises Hob Installation Service.png', title: 'Technician Visits', text: 'We arrange a convenient doorstep visit at your location in Mumbai or Thane.' },
+  { image: '/images/Gas Stove Repair & Service.png', title: 'Service & Test', text: 'We repair or clean your appliance and check its performance before leaving.' },
+] as const;
+
+export const frequentlyAskedQuestions = [
+  { question: 'What appliances do you repair?', answer: 'We service and repair gas stoves, built-in hobs, and cooking ranges.' },
+  { question: 'Do you offer deep cleaning and installation?', answer: 'Yes. Contact us for deep cleaning, installation, maintenance, or repair of your cooking appliance.' },
+  { question: 'Which areas do you cover?', answer: 'We provide doorstep service across Mumbai and Thane. Share your locality when you contact us to confirm availability.' },
+  { question: 'How quickly can I book a visit?', answer: 'Same-day service may be available depending on your location and our schedule. Call or WhatsApp us to check.' },
+  { question: 'What should I share when booking?', answer: 'Let us know your locality, the type of appliance, what needs attention, and your preferred time for a visit.' },
+  { question: 'How can I contact your team?', answer: 'Call or message us on WhatsApp, or use the enquiry form on our contact page.' },
+] as const;
+
 export const navItems = [
-  { label: 'Home', href: '/' },
-  { label: 'Products', href: '/products', children: [{ label: 'Gas Stoves', href: '/products#gas-stoves' }, { label: 'Gas Hobs', href: '/products#gas-hobs' }, { label: 'Cooking Ranges', href: '/products#cooking-ranges' }, { label: 'Spare Parts', href: '/products#spare-parts' }] },
-  { label: 'Services', href: '/services', children: [{ label: 'Installation', href: '/services#installation' }, { label: 'Repair', href: '/services#repair' }, { label: 'Maintenance', href: '/services#maintenance' }, { label: 'Spare parts', href: '/services#spare-parts' }] },
+  { label: 'Services', href: '/services' },
   { label: 'About Us', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-];
+  { label: 'Process', href: '/process' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'FAQ', href: '/faq' },
+] as const;
