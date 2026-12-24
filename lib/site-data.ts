@@ -4,6 +4,7 @@ export const business = {
   email: 'sumanenterprises3229@gmail.com',
   address: 'Room no 7/A, Secretary Doctor Chawl, Aarey Rd, Near Railway Subway, Goregaon West, Mumbai - 400104',
   whatsapp: 'https://wa.me/919321220029',
+  whatsappLink: 'https://wa.me/919321220029?text=Hello%20Quick%20Gas%20Expert%20Service%2C%20I%20need%20gas%20repair%20assistance.',
   areas: 'Mumbai & Thane',
 };
 

@@ -13,7 +13,7 @@ export function SiteFooter() {
         </Link>
         <p className="mt-6 max-w-sm text-sm leading-7 text-white/80">Professional gas stove, hob and cooking range repair, deep cleaning, installation, and doorstep service across Mumbai and Thane.</p>
         <div className="mt-6 flex gap-3">
-          <a href={business.whatsapp} target="_blank" rel="noreferrer" className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-orange" aria-label="Chat on WhatsApp"><Icon name="whatsapp" size={19} /></a>
+          <a href={business.whatsappLink} target="_blank" rel="noreferrer" className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-orange" aria-label="Chat on WhatsApp"><Icon name="whatsapp" size={19} /></a>
           <a href={`tel:${business.phone}`} className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-orange" aria-label="Call Suman Enterprises"><Icon name="phone" size={19} /></a>
         </div>
       </div>

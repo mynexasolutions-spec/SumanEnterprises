@@ -21,7 +21,7 @@ export default function HomePage() {
           <p>Professional repair, deep cleaning, and installation for gas stoves, hobs, and cooking ranges. Experienced technicians bring reliable service right to your doorstep.</p>
           <div className="hero-actions">
             <a className="button button-blue" href={`tel:${business.phone}`}><Icon name="phone" size={16} /> Call Now: {business.phoneDisplay}</a>
-            <a className="button button-outline" href={business.whatsapp} target="_blank" rel="noreferrer"><Icon name="message" size={17} /> WhatsApp Us</a>
+            <a className="button button-outline" href={business.whatsappLink} target="_blank" rel="noreferrer"><Icon name="message" size={17} /> WhatsApp Us</a>
           </div>
           <div className="hero-badges">
             <span className="hero-badge badge-warm"><Icon name="pin" size={15} /> Doorstep Service</span>
@@ -59,7 +59,7 @@ export default function HomePage() {
       </Reveal>
     </div></section>
 
-    <section className="booking-strip"><div className="reference-container booking-strip-inner"><div><strong>Doorstep service across Mumbai &amp; Thane</strong><span>Call us or book on WhatsApp for a convenient visit.</span></div><a href={business.whatsapp} target="_blank" rel="noreferrer">Book Now</a></div></section>
+    <section className="booking-strip"><div className="reference-container booking-strip-inner"><div><strong>Doorstep service across Mumbai &amp; Thane</strong><span>Call us or book on WhatsApp for a convenient visit.</span></div><a href={business.whatsappLink} target="_blank" rel="noreferrer">Book Now</a></div></section>
 
     <section className="process-section" id="process"><div className="reference-container"><Reveal className="section-heading"><div className="section-label">How It Works</div><h2>3 Easy Steps to Get Serviced</h2><p>From booking to service — we make it straightforward.</p></Reveal>
       <div className="process-grid">{serviceSteps.map((step, index) => <Reveal key={step.title} delay={index * 0.07}><article className="process-step"><div className="process-image"><Image src={step.image} alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="h-full w-full object-cover" /></div><span className="step-number">{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></article></Reveal>)}</div>
